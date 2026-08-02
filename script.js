@@ -2,22 +2,28 @@
    LOGIN / SIGN UP / GUEST
    ============================ */
 
-const savedUser = localStorage.getItem("tacoUser");
-const savedGuest = localStorage.getItem("guestMode");
+function checkLoginState() {
+    const savedUser = localStorage.getItem("tacoUser");
+    const savedGuest = localStorage.getItem("guestMode");
 
-// If no user and no guest → show login screen
-if (!savedUser && !savedGuest) {
-    document.getElementById("game").style.display = "none";
-    document.getElementById("loginBox").style.display = "block";
-} else {
     if (savedUser) {
         showWelcome(savedUser);
-    } else if (savedGuest) {
-        startGuestMode();
+        return;
     }
+
+    if (savedGuest) {
+        startGuestMode();
+        return;
+    }
+
+    // No user, no guest → show login screen
+    document.getElementById("game").style.display = "none";
+    document.getElementById("loginBox").style.display = "block";
 }
 
-// SIGN IN (existing user)
+checkLoginState();
+
+// SIGN IN
 function login() {
     const username = document.getElementById("usernameInput").value.trim();
     if (username !== "") {
@@ -27,7 +33,7 @@ function login() {
     }
 }
 
-// SIGN UP (new user)
+// SIGN UP
 function signup() {
     const username = document.getElementById("usernameInput").value.trim();
     if (username !== "") {
@@ -89,26 +95,11 @@ const yourScore = document.getElementById("yourScore");
 
 
 /* ============================
-   UPGRADE COSTS
-   ============================ */
-
-let upgrade1Cost = 20;
-let upgrade2Cost = 100;
-let upgrade3Cost = 250;
-let upgrade4Cost = 500;
-let upgrade5Cost = 2000;
-
-
-/* ============================
    EMOJI SKINS
    ============================ */
 
 const savedSkin = localStorage.getItem("tacoSkin");
-if (savedSkin) {
-    tacoImg.innerText = savedSkin;
-} else {
-    tacoImg.innerText = "🌮";
-}
+tacoImg.innerText = savedSkin ? savedSkin : "🌮";
 
 function setSkin(emoji) {
     tacoImg.innerText = emoji;
@@ -127,6 +118,17 @@ tacoBtn.onclick = () => {
     crunchSound.currentTime = 0;
     crunchSound.play();
 };
+
+
+/* ============================
+   UPGRADE COSTS
+   ============================ */
+
+let upgrade1Cost = 20;
+let upgrade2Cost = 100;
+let upgrade3Cost = 250;
+let upgrade4Cost = 500;
+let upgrade5Cost = 2000;
 
 
 /* ============================

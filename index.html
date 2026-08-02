@@ -1,34 +1,67 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Taco Clicker Reborn</title>
-    <link rel="stylesheet" href="style.css">
+  <title>Taco Clicker Reborn</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div id="game">
-        <h1 id="title">🌮 Taco Clicker: Reborn</h1>
+  <!-- Login -->
+  <div id="loginBox">
+    <input id="usernameInput" placeholder="Enter username">
+    <button onclick="login()">Sign In</button>
+  </div>
 
-        <div id="scoreBox">
-            <p>Tacos: <span id="tacos">0</span></p>
-            <p>TPS: <span id="tps">0</span></p>
-        </div>
+  <p id="welcomeMsg"></p>
 
-        <button id="tacoBtn">🌮</button>
+  <!-- Crunch sound -->
+  <audio id="crunchSound" src="crunch.mp3"></audio>
 
-        <div id="shop">
-            <h2>Upgrades</h2>
+  <div id="game">
+    <h1 id="title">🌮 Taco Clicker: Reborn</h1>
 
-            <button class="upgrade" id="upgrade1">
-                +1 per click — Cost: <span id="u1cost">20</span>
-            </button>
-
-            <button class="upgrade" id="upgrade2">
-                Auto Taco (1 TPS) — Cost: <span id="u2cost">100</span>
-            </button>
-        </div>
+    <div id="scoreBox">
+      <p>Tacos: <span id="tacos">0</span></p>
+      <p>TPS: <span id="tps">0</span></p>
     </div>
 
-    <script src="script.js"></script>
+    <button id="tacoBtn">
+      <img id="tacoImg" src="taco_default.png">
+    </button>
+
+    <div id="shop">
+      <h2>Upgrades</h2>
+
+      <button class="upgrade" id="upgrade1">
+        +1 per click — Cost: <span id="u1cost">20</span>
+      </button>
+
+      <button class="upgrade" id="upgrade2">
+        Auto Taco (1 TPS) — Cost: <span id="u2cost">100</span>
+      </button>
+
+      <button class="upgrade" id="upgrade3">
+        Double Click (+2) — Cost: <span id="u3cost">250</span>
+      </button>
+
+      <button class="upgrade" id="upgrade4">
+        Super Auto Taco (+5 TPS) — Cost: <span id="u4cost">500</span>
+      </button>
+
+      <button class="upgrade" id="upgrade5">
+        Golden Taco (x2 all) — Cost: <span id="u5cost">2000</span>
+      </button>
+    </div>
+
+    <div id="skins">
+      <h2>Taco Skins</h2>
+      <button class="upgrade" onclick="setSkin('taco_default.png')">Default Taco</button>
+      <button class="upgrade" onclick="setSkin('taco_spicy.png')">Spicy Taco</button>
+      <button class="upgrade" onclick="setSkin('taco_gold.png')">Golden Taco</button>
+      <button class="upgrade" onclick="setSkin('taco_mega.png')">Mega Taco</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

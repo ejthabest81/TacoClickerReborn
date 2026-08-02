@@ -1,23 +1,51 @@
 /* ============================
-   SAVED USER + LOGIN SYSTEM
+   FORCE SIGN-IN OR GUEST
    ============================ */
 
 const savedUser = localStorage.getItem("tacoUser");
-if (savedUser) {
-    showWelcome(savedUser);
+const savedGuest = localStorage.getItem("guestMode");
+
+// If no user and no guest → force login screen
+if (!savedUser && !savedGuest) {
+    document.getElementById("game").style.display = "none";
+    document.getElementById("loginBox").style.display = "block";
+} else {
+    if (savedUser) {
+        showWelcome(savedUser);
+    } else if (savedGuest) {
+        startGuestMode();
+    }
 }
 
+// Sign-in / Sign-up
 function login() {
     const username = document.getElementById("usernameInput").value;
     if (username.trim() !== "") {
         localStorage.setItem("tacoUser", username);
+        localStorage.removeItem("guestMode"); // disable guest
         showWelcome(username);
     }
 }
 
+// Guest Mode
+function guest() {
+    localStorage.setItem("guestMode", "true");
+    localStorage.removeItem("tacoUser"); // disable user
+    startGuestMode();
+}
+
+function startGuestMode() {
+    document.getElementById("welcomeMsg").innerText =
+        "Playing as Guest — tacos will NOT save!";
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("game").style.display = "block";
+}
+
+// Show welcome message
 function showWelcome(name) {
     document.getElementById("welcomeMsg").innerText = "Welcome, " + name + "!";
     document.getElementById("loginBox").style.display = "none";
+    document.getElementById("game").style.display = "block";
 }
 
 
@@ -40,6 +68,8 @@ const tpsDisplay = document.getElementById("tps");
 const tacoBtn = document.getElementById("tacoBtn");
 const crunchSound = document.getElementById("crunchSound");
 
+const tacoImg = document.getElementById("tacoImg");
+
 const upgrade1 = document.getElementById("upgrade1");
 const upgrade2 = document.getElementById("upgrade2");
 const upgrade3 = document.getElementById("upgrade3");
@@ -59,17 +89,19 @@ let upgrade5Cost = 2000;
 
 
 /* ============================
-   TACO SKINS (SAVING)
+   FOOD EMOJI SKINS
    ============================ */
 
 const savedSkin = localStorage.getItem("tacoSkin");
 if (savedSkin) {
-    document.getElementById("tacoImg").src = savedSkin;
+    tacoImg.innerText = savedSkin;
+} else {
+    tacoImg.innerText = "🌮"; // default
 }
 
-function setSkin(skin) {
-    document.getElementById("tacoImg").src = skin;
-    localStorage.setItem("tacoSkin", skin);
+function setSkin(emoji) {
+    tacoImg.innerText = emoji;
+    localStorage.setItem("tacoSkin", emoji);
 }
 
 

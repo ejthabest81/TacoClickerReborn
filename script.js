@@ -1,13 +1,44 @@
+/* ============================
+   SAVED USER + LOGIN SYSTEM
+   ============================ */
+
+const savedUser = localStorage.getItem("tacoUser");
+if (savedUser) {
+    showWelcome(savedUser);
+}
+
+function login() {
+    const username = document.getElementById("usernameInput").value;
+    if (username.trim() !== "") {
+        localStorage.setItem("tacoUser", username);
+        showWelcome(username);
+    }
+}
+
+function showWelcome(name) {
+    document.getElementById("welcomeMsg").innerText = "Welcome, " + name + "!";
+    document.getElementById("loginBox").style.display = "none";
+}
+
+
+/* ============================
+   GAME VARIABLES
+   ============================ */
+
 let tacos = 0;
 let tacosPerClick = 1;
 let tacosPerSecond = 0;
 
-// Displays
+
+/* ============================
+   ELEMENTS
+   ============================ */
+
 const tacoDisplay = document.getElementById("tacos");
 const tpsDisplay = document.getElementById("tps");
 
-// Buttons
 const tacoBtn = document.getElementById("tacoBtn");
+const crunchSound = document.getElementById("crunchSound");
 
 const upgrade1 = document.getElementById("upgrade1");
 const upgrade2 = document.getElementById("upgrade2");
@@ -15,20 +46,50 @@ const upgrade3 = document.getElementById("upgrade3");
 const upgrade4 = document.getElementById("upgrade4");
 const upgrade5 = document.getElementById("upgrade5");
 
-// Costs
+
+/* ============================
+   UPGRADE COSTS
+   ============================ */
+
 let upgrade1Cost = 20;
 let upgrade2Cost = 100;
 let upgrade3Cost = 250;
 let upgrade4Cost = 500;
 let upgrade5Cost = 2000;
 
-// INSTANT CLICK FIX
+
+/* ============================
+   TACO SKINS (SAVING)
+   ============================ */
+
+const savedSkin = localStorage.getItem("tacoSkin");
+if (savedSkin) {
+    document.getElementById("tacoImg").src = savedSkin;
+}
+
+function setSkin(skin) {
+    document.getElementById("tacoImg").src = skin;
+    localStorage.setItem("tacoSkin", skin);
+}
+
+
+/* ============================
+   CLICK + CRUNCH SOUND
+   ============================ */
+
 tacoBtn.onclick = () => {
     tacos += tacosPerClick;
     tacoDisplay.innerText = tacos;
+
+    crunchSound.currentTime = 0;
+    crunchSound.play();
 };
 
-// Upgrade 1: +1 per click
+
+/* ============================
+   UPGRADE BUTTONS
+   ============================ */
+
 upgrade1.onclick = () => {
     if (tacos >= upgrade1Cost) {
         tacos -= upgrade1Cost;
@@ -39,7 +100,6 @@ upgrade1.onclick = () => {
     }
 };
 
-// Upgrade 2: Auto Taco (1 TPS)
 upgrade2.onclick = () => {
     if (tacos >= upgrade2Cost) {
         tacos -= upgrade2Cost;
@@ -50,7 +110,6 @@ upgrade2.onclick = () => {
     }
 };
 
-// Upgrade 3: Double Click (+2)
 upgrade3.onclick = () => {
     if (tacos >= upgrade3Cost) {
         tacos -= upgrade3Cost;
@@ -61,7 +120,6 @@ upgrade3.onclick = () => {
     }
 };
 
-// Upgrade 4: Super Auto Taco (+5 TPS)
 upgrade4.onclick = () => {
     if (tacos >= upgrade4Cost) {
         tacos -= upgrade4Cost;
@@ -72,7 +130,6 @@ upgrade4.onclick = () => {
     }
 };
 
-// Upgrade 5: Golden Taco (x2 everything)
 upgrade5.onclick = () => {
     if (tacos >= upgrade5Cost) {
         tacos -= upgrade5Cost;
@@ -84,13 +141,21 @@ upgrade5.onclick = () => {
     }
 };
 
-// Auto tacos every second
+
+/* ============================
+   AUTO TACOS
+   ============================ */
+
 setInterval(() => {
     tacos += tacosPerSecond;
     updateDisplay();
 }, 1000);
 
-// Update display
+
+/* ============================
+   UPDATE DISPLAY
+   ============================ */
+
 function updateDisplay() {
     tacoDisplay.innerText = tacos;
     tpsDisplay.innerText = tacosPerSecond;

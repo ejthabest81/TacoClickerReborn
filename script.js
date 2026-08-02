@@ -1,51 +1,47 @@
 /* ============================
-   FORCE SIGN-IN OR GUEST
+   LOGIN / GUEST SYSTEM
    ============================ */
 
 const savedUser = localStorage.getItem("tacoUser");
 const savedGuest = localStorage.getItem("guestMode");
 
-// If no user and no guest → force login screen
 if (!savedUser && !savedGuest) {
-    document.getElementById("game").style.display = "none";
-    document.getElementById("loginBox").style.display = "block";
+  document.getElementById("game").style.display = "none";
+  document.getElementById("loginBox").style.display = "block";
 } else {
-    if (savedUser) {
-        showWelcome(savedUser);
-    } else if (savedGuest) {
-        startGuestMode();
-    }
-}
-
-// Sign-in / Sign-up
-function login() {
-    const username = document.getElementById("usernameInput").value;
-    if (username.trim() !== "") {
-        localStorage.setItem("tacoUser", username);
-        localStorage.removeItem("guestMode"); // disable guest
-        showWelcome(username);
-    }
-}
-
-// Guest Mode
-function guest() {
-    localStorage.setItem("guestMode", "true");
-    localStorage.removeItem("tacoUser"); // disable user
+  if (savedUser) {
+    showWelcome(savedUser);
+  } else if (savedGuest) {
     startGuestMode();
+  }
+}
+
+function login() {
+  const username = document.getElementById("usernameInput").value;
+  if (username.trim() !== "") {
+    localStorage.setItem("tacoUser", username);
+    localStorage.removeItem("guestMode");
+    showWelcome(username);
+  }
+}
+
+function guest() {
+  localStorage.setItem("guestMode", "true");
+  localStorage.removeItem("tacoUser");
+  startGuestMode();
 }
 
 function startGuestMode() {
-    document.getElementById("welcomeMsg").innerText =
-        "Playing as Guest — tacos will NOT save!";
-    document.getElementById("loginBox").style.display = "none";
-    document.getElementById("game").style.display = "block";
+  document.getElementById("welcomeMsg").innerText =
+    "Playing as Guest — tacos will NOT save!";
+  document.getElementById("loginBox").style.display = "none";
+  document.getElementById("game").style.display = "block";
 }
 
-// Show welcome message
 function showWelcome(name) {
-    document.getElementById("welcomeMsg").innerText = "Welcome, " + name + "!";
-    document.getElementById("loginBox").style.display = "none";
-    document.getElementById("game").style.display = "block";
+  document.getElementById("welcomeMsg").innerText = "Welcome, " + name + "!";
+  document.getElementById("loginBox").style.display = "none";
+  document.getElementById("game").style.display = "block";
 }
 
 
@@ -76,6 +72,8 @@ const upgrade3 = document.getElementById("upgrade3");
 const upgrade4 = document.getElementById("upgrade4");
 const upgrade5 = document.getElementById("upgrade5");
 
+const yourScore = document.getElementById("yourScore");
+
 
 /* ============================
    UPGRADE COSTS
@@ -89,32 +87,32 @@ let upgrade5Cost = 2000;
 
 
 /* ============================
-   FOOD EMOJI SKINS
+   EMOJI SKINS
    ============================ */
 
 const savedSkin = localStorage.getItem("tacoSkin");
 if (savedSkin) {
-    tacoImg.innerText = savedSkin;
+  tacoImg.innerText = savedSkin;
 } else {
-    tacoImg.innerText = "🌮"; // default
+  tacoImg.innerText = "🌮";
 }
 
 function setSkin(emoji) {
-    tacoImg.innerText = emoji;
-    localStorage.setItem("tacoSkin", emoji);
+  tacoImg.innerText = emoji;
+  localStorage.setItem("tacoSkin", emoji);
 }
 
 
 /* ============================
-   CLICK + CRUNCH SOUND
+   CLICK + SOUND
    ============================ */
 
 tacoBtn.onclick = () => {
-    tacos += tacosPerClick;
-    tacoDisplay.innerText = tacos;
+  tacos += tacosPerClick;
+  updateDisplay();
 
-    crunchSound.currentTime = 0;
-    crunchSound.play();
+  crunchSound.currentTime = 0;
+  crunchSound.play();
 };
 
 
@@ -123,54 +121,54 @@ tacoBtn.onclick = () => {
    ============================ */
 
 upgrade1.onclick = () => {
-    if (tacos >= upgrade1Cost) {
-        tacos -= upgrade1Cost;
-        tacosPerClick++;
-        upgrade1Cost = Math.floor(upgrade1Cost * 1.5);
-        document.getElementById("u1cost").innerText = upgrade1Cost;
-        updateDisplay();
-    }
+  if (tacos >= upgrade1Cost) {
+    tacos -= upgrade1Cost;
+    tacosPerClick++;
+    upgrade1Cost = Math.floor(upgrade1Cost * 1.5);
+    document.getElementById("u1cost").innerText = upgrade1Cost;
+    updateDisplay();
+  }
 };
 
 upgrade2.onclick = () => {
-    if (tacos >= upgrade2Cost) {
-        tacos -= upgrade2Cost;
-        tacosPerSecond++;
-        upgrade2Cost = Math.floor(upgrade2Cost * 1.8);
-        document.getElementById("u2cost").innerText = upgrade2Cost;
-        updateDisplay();
-    }
+  if (tacos >= upgrade2Cost) {
+    tacos -= upgrade2Cost;
+    tacosPerSecond++;
+    upgrade2Cost = Math.floor(upgrade2Cost * 1.8);
+    document.getElementById("u2cost").innerText = upgrade2Cost;
+    updateDisplay();
+  }
 };
 
 upgrade3.onclick = () => {
-    if (tacos >= upgrade3Cost) {
-        tacos -= upgrade3Cost;
-        tacosPerClick += 2;
-        upgrade3Cost = Math.floor(upgrade3Cost * 1.6);
-        document.getElementById("u3cost").innerText = upgrade3Cost;
-        updateDisplay();
-    }
+  if (tacos >= upgrade3Cost) {
+    tacos -= upgrade3Cost;
+    tacosPerClick += 2;
+    upgrade3Cost = Math.floor(upgrade3Cost * 1.6);
+    document.getElementById("u3cost").innerText = upgrade3Cost;
+    updateDisplay();
+  }
 };
 
 upgrade4.onclick = () => {
-    if (tacos >= upgrade4Cost) {
-        tacos -= upgrade4Cost;
-        tacosPerSecond += 5;
-        upgrade4Cost = Math.floor(upgrade4Cost * 1.7);
-        document.getElementById("u4cost").innerText = upgrade4Cost;
-        updateDisplay();
-    }
+  if (tacos >= upgrade4Cost) {
+    tacos -= upgrade4Cost;
+    tacosPerSecond += 5;
+    upgrade4Cost = Math.floor(upgrade4Cost * 1.7);
+    document.getElementById("u4cost").innerText = upgrade4Cost;
+    updateDisplay();
+  }
 };
 
 upgrade5.onclick = () => {
-    if (tacos >= upgrade5Cost) {
-        tacos -= upgrade5Cost;
-        tacosPerClick *= 2;
-        tacosPerSecond *= 2;
-        upgrade5Cost = Math.floor(upgrade5Cost * 2.2);
-        document.getElementById("u5cost").innerText = upgrade5Cost;
-        updateDisplay();
-    }
+  if (tacos >= upgrade5Cost) {
+    tacos -= upgrade5Cost;
+    tacosPerClick *= 2;
+    tacosPerSecond *= 2;
+    upgrade5Cost = Math.floor(upgrade5Cost * 2.2);
+    document.getElementById("u5cost").innerText = upgrade5Cost;
+    updateDisplay();
+  }
 };
 
 
@@ -179,8 +177,8 @@ upgrade5.onclick = () => {
    ============================ */
 
 setInterval(() => {
-    tacos += tacosPerSecond;
-    updateDisplay();
+  tacos += tacosPerSecond;
+  updateDisplay();
 }, 1000);
 
 
@@ -189,6 +187,7 @@ setInterval(() => {
    ============================ */
 
 function updateDisplay() {
-    tacoDisplay.innerText = tacos;
-    tpsDisplay.innerText = tacosPerSecond;
+  tacoDisplay.innerText = tacos;
+  tpsDisplay.innerText = tacosPerSecond;
+  yourScore.innerText = tacos;
 }

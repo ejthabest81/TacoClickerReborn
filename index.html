@@ -6,18 +6,29 @@
 </head>
 <body>
 
-  <!-- Login -->
-  <div id="loginBox">
-    <input id="usernameInput" placeholder="Enter username">
-    <button onclick="login()">Sign In</button>
+  <!-- LOGIN SCREEN -->
+  <div id="loginBox" class="card">
+    <h1 class="loginTitle">🌮 Taco Clicker Reborn</h1>
+
+    <p class="loginSubtitle">Sign in to save your tacos</p>
+
+    <input id="usernameInput" class="loginInput" placeholder="Enter username">
+
+    <button class="loginBtn" onclick="login()">Sign In</button>
+
+    <p class="guestWarning">Or continue without saving:</p>
+
+    <button class="guestBtn" onclick="guest()">Play as Guest</button>
   </div>
 
-  <p id="welcomeMsg"></p>
+  <p id="welcomeMsg" class="welcome"></p>
 
   <!-- Crunch sound -->
   <audio id="crunchSound" src="crunch.mp3"></audio>
 
+  <!-- GAME -->
   <div id="game">
+
     <h1 id="title">🌮 Taco Clicker: Reborn</h1>
 
     <div id="scoreBox">
@@ -26,7 +37,7 @@
     </div>
 
     <button id="tacoBtn">
-      <img id="tacoImg" src="taco_default.png">
+      <span id="tacoImg" style="font-size: 80px;">🌮</span>
     </button>
 
     <div id="shop">
@@ -54,12 +65,14 @@
     </div>
 
     <div id="skins">
-      <h2>Taco Skins</h2>
-      <button class="upgrade" onclick="setSkin('taco_default.png')">Default Taco</button>
-      <button class="upgrade" onclick="setSkin('taco_spicy.png')">Spicy Taco</button>
-      <button class="upgrade" onclick="setSkin('taco_gold.png')">Golden Taco</button>
-      <button class="upgrade" onclick="setSkin('taco_mega.png')">Mega Taco</button>
+      <h2>Food Skins</h2>
+      <button class="upgrade" onclick="setSkin('🌮')">Taco</button>
+      <button class="upgrade" onclick="setSkin('🍕')">Pizza</button>
+      <button class="upgrade" onclick="setSkin('🍔')">Burger</button>
+      <button class="upgrade" onclick="setSkin('🍩')">Donut</button>
+      <button class="upgrade" onclick="setSkin('🍎')">Apple</button>
     </div>
+
   </div>
 
   <script src="script.js"></script>
